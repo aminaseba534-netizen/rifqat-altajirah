@@ -63,13 +63,13 @@ export function ActivationGate({ onActivate }: ActivationGateProps) {
           <div className="lg:col-span-6 space-y-7">
             <div className="space-y-4">
               <p className="text-xs sm:text-sm font-medium text-[#C5A059] tracking-wide">
-                منصة رائدات الأعمال في الخليج · حاسبات دقيقة وصياغة تسويقية
+                منصة رائدات الأعمال في الوطن العربي · حاسبات دقيقة وصياغة تسويقية
               </p>
               <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#4A235A] leading-[1.2] text-balance">
                 رِفقة التاجرة
               </h1>
               <p className="text-base sm:text-lg text-[#4A3E52] leading-relaxed max-w-xl">
-                مساحتك اليومية لحساب تكاليف العبايات، تركيبات العطور والبخور، وتجهيزات الضيافة الخليجية مع صياغة نصوص فاخرة جاهزة للنشر في متجرك وحساباتك.
+                مساحتك اليومية لتسعير مشاريع العبايات، العطور، الضيافة، الحلويات، التفصيل، والأعمال اليدوية مع صياغة نصوص فاخرة جاهزة لمتجركِ وحساباتكِ.
               </p>
             </div>
 
@@ -243,7 +243,7 @@ export function ActivationGate({ onActivate }: ActivationGateProps) {
       </div>
 
       <footer className="max-w-6xl w-full mx-auto pt-8 text-center text-xs text-[#7D7086]">
-        رِفقة التاجرة · صُممت لتمكين مشاريع الرائدات في المملكة والإمارات والكويت والخليج العربي
+        رِفقة التاجرة · صُممت لتمكين المشاريع النسائية والمنزلية في كافة أرجاء الوطن العربي
       </footer>
       <OfflineIndicator />
     </div>

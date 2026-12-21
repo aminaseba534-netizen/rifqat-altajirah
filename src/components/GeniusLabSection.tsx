@@ -52,6 +52,9 @@ const SPECIALTY_LABELS: Record<StudioId, string> = {
   abaya: "العبايات والأزياء",
   perfume: "العطور والبخور",
   hospitality: "الضيافة والمناسبات",
+  sweets: "الحلويات والمخبوزات",
+  tailoring: "الخياطة والتفصيل",
+  handmade: "المشاريع اليدوية",
 };
 
 const DEFAULT_SAMPLE_BY_SPECIALTY: Record<
@@ -76,6 +79,24 @@ const DEFAULT_SAMPLE_BY_SPECIALTY: Record<
     cost: 1450,
     price: 2100,
   },
+  sweets: {
+    name: "بوكس تارت الكراميل المملح (12 حبة)",
+    details: "زبدة فرنسية طبيعية مع كراميل منزلي دافئ وبيكان محمص",
+    cost: 72,
+    price: 115,
+  },
+  tailoring: {
+    name: "فستان مناسبات مفصل حسب الطلب",
+    details: "تفتة حريري مع بطانة ناعمة وتشطيب يدوي خفي",
+    cost: 405,
+    price: 570,
+  },
+  handmade: {
+    name: "شمعة صويا فاخرة بعبق اللافندر",
+    details: "شمع صويا طبيعي 100% مع زيوت فرنسية وعبوة سيراميك يدوية",
+    cost: 59,
+    price: 95,
+  },
 };
 
 type GeniusTab = "radar" | "critic" | "bundle";
@@ -84,7 +105,14 @@ export function GeniusLabSection({
   currency,
   defaultSpecialty = "abaya",
   allowSpecialtySwitch = true,
-  allowedSpecialties = ["abaya", "perfume", "hospitality"],
+  allowedSpecialties = [
+    "abaya",
+    "perfume",
+    "hospitality",
+    "sweets",
+    "tailoring",
+    "handmade",
+  ],
   initialProductName,
   initialProductDetails,
   initialBaseCost,

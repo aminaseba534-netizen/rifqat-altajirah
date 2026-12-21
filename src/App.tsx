@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
+  CakeSlice,
   CheckCircle2,
   ChevronDown,
   Coffee,
   Coins,
   FlaskConical,
+  Gem,
   Lock,
   Rocket,
+  Ruler,
   Scissors,
   Sparkles,
   Store,
@@ -16,6 +19,7 @@ import { AbayaStudio } from "./components/AbayaStudio";
 import { ActivationGate } from "./components/ActivationGate";
 import { BrandIdentityModal } from "./components/BrandIdentityModal";
 import { GeniusLabSection } from "./components/GeniusLabSection";
+import { HandmadeStudio } from "./components/HandmadeStudio";
 import { HospitalityStudio } from "./components/HospitalityStudio";
 import { LevelProgressBar } from "./components/LevelProgressBar";
 import { OfflineIndicator } from "./components/OfflineIndicator";
@@ -23,6 +27,8 @@ import { PerfumeStudio } from "./components/PerfumeStudio";
 import { PWAInstallButton } from "./components/PWAInstallButton";
 import { QuickLaunchWizard } from "./components/QuickLaunchWizard";
 import { StoryShareModal } from "./components/StoryShareModal";
+import { SweetsStudio } from "./components/SweetsStudio";
+import { TailoringStudio } from "./components/TailoringStudio";
 import { TrialLockBanner } from "./components/TrialLockBanner";
 import {
   CURRENCIES,
@@ -104,6 +110,48 @@ const STUDIOS: StudioMeta[] = [
     borderTint: "border-[#4F6F52]/15",
     icon: Coffee,
   },
+  {
+    id: "sweets",
+    title: "مطبخ الحلويات والمخبوزات",
+    shortTitle: "مطبخ الحلويات",
+    subtitle:
+      "حاسبة تقسيم الوصفات والمكونات والعلب لتحديد تكلفة وسعر الحبة والعلبة مع كتابة وصف شهي للمنيو وعبارة العلبة.",
+    kicker: "وردي كراميل دافئ · الحلويات",
+    ctaLabel: "افتحي مطبخ الحلويات",
+    accentBg: "bg-[#FDF2F0]",
+    accentText: "text-[#B0564D]",
+    buttonBg: "bg-[#D98880] hover:bg-[#C6746C] text-[#2E110F]",
+    borderTint: "border-[#D98880]/25",
+    icon: CakeSlice,
+  },
+  {
+    id: "tailoring",
+    title: "مشغل الخياطة والتفصيل",
+    shortTitle: "مشغل التفصيل",
+    subtitle:
+      "حاسبة التفصيل الشاملة للقماش ومستلزمات الخياطة وأجرة اليد بالساعات مع صياغة عروض التفصيل وتنسيق الموديلات.",
+    kicker: "أزرق نيلي أنيق · المشغل",
+    ctaLabel: "افتحي مشغل التفصيل",
+    accentBg: "bg-[#EBF5FB]",
+    accentText: "text-[#1B4F72]",
+    buttonBg: "bg-[#2E86C1] hover:bg-[#2471A3] text-white",
+    borderTint: "border-[#2E86C1]/20",
+    icon: Ruler,
+  },
+  {
+    id: "handmade",
+    title: "المشاريع اليدوية والمتنوعة",
+    shortTitle: "المشاريع اليدوية",
+    subtitle:
+      "حاسبة مرنة للشموع والإكسسوارات ومنتجات العناية والهدايا تشمل الخامات والتغليف والشحن وصافي الربح.",
+    kicker: "ذهبي برونزي · الإبداع اليدوي",
+    ctaLabel: "افتحي قسم المشاريع اليدوية",
+    accentBg: "bg-[#FEF5E7]",
+    accentText: "text-[#5B3A07]",
+    buttonBg: "bg-[#B9770E] hover:bg-[#9C640C] text-white",
+    borderTint: "border-[#B9770E]/20",
+    icon: Gem,
+  },
 ];
 
 export default function App() {
@@ -142,6 +190,9 @@ export default function App() {
         if (normalized === "abaya") return "abaya";
         if (normalized === "perfume") return "perfume";
         if (normalized === "events") return "hospitality";
+        if (normalized === "sweets") return "sweets";
+        if (normalized === "tailoring") return "tailoring";
+        if (normalized === "handmade") return "handmade";
       }
       return "dashboard";
     } catch {
@@ -209,6 +260,12 @@ export default function App() {
       setActiveView("perfume");
     } else if (tier === "events") {
       setActiveView("hospitality");
+    } else if (tier === "sweets") {
+      setActiveView("sweets");
+    } else if (tier === "tailoring") {
+      setActiveView("tailoring");
+    } else if (tier === "handmade") {
+      setActiveView("handmade");
     } else {
       setActiveView("dashboard");
     }
@@ -252,6 +309,9 @@ export default function App() {
     if (accessTier === "abaya") return id === "abaya";
     if (accessTier === "perfume") return id === "perfume";
     if (accessTier === "events") return id === "hospitality";
+    if (accessTier === "sweets") return id === "sweets";
+    if (accessTier === "tailoring") return id === "tailoring";
+    if (accessTier === "handmade") return id === "handmade";
     return false;
   };
 
@@ -328,7 +388,20 @@ export default function App() {
       ? ["perfume"]
       : accessTier === "events"
       ? ["hospitality"]
-      : ["abaya", "perfume", "hospitality"];
+      : accessTier === "sweets"
+      ? ["sweets"]
+      : accessTier === "tailoring"
+      ? ["tailoring"]
+      : accessTier === "handmade"
+      ? ["handmade"]
+      : [
+          "abaya",
+          "perfume",
+          "hospitality",
+          "sweets",
+          "tailoring",
+          "handmade",
+        ];
 
   const activeStudioMeta =
     activeView !== "dashboard"
@@ -382,7 +455,7 @@ export default function App() {
           </div>
 
           {/* Zone 2: Desktop Clean Text Nav Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#5A4C63]">
+          <nav className="hidden xl:flex items-center gap-4 text-xs font-medium text-[#5A4C63]">
             <button
               type="button"
               onClick={() => setActiveView("dashboard")}
@@ -401,7 +474,7 @@ export default function App() {
                   key={studio.id}
                   type="button"
                   onClick={() => openStudio(studio.id)}
-                  className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer inline-flex items-center gap-1 ${
                     activeView === studio.id
                       ? "text-[#4A235A] border-b-2 border-[#C5A059]"
                       : unlocked
@@ -409,7 +482,7 @@ export default function App() {
                       : "opacity-50 hover:opacity-75"
                   }`}
                 >
-                  <span>{studio.title}</span>
+                  <span>{studio.shortTitle}</span>
                   {!unlocked && <Lock className="w-3 h-3" />}
                 </button>
               );
@@ -456,10 +529,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Horizontal Scrollable Navigation Strip (Single-Line, No Wrapping) */}
+        {/* Mobile & Tablet Horizontal Scrollable Navigation Strip (Single-Line, No Wrapping) */}
         <nav
           aria-label="التنقل السريع بين الأقسام"
-          className="lg:hidden border-t border-[#4A235A]/6 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar"
+          className="xl:hidden border-t border-[#4A235A]/6 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar"
         >
           <button
             type="button"
@@ -511,9 +584,15 @@ export default function App() {
                   ? "باقة مختبر العطور والبخور"
                   : accessTier === "events"
                   ? "باقة منسّق الضيافة والمناسبات"
+                  : accessTier === "sweets"
+                  ? "باقة مطبخ الحلويات والمخبوزات"
+                  : accessTier === "tailoring"
+                  ? "باقة مشغل الخياطة والتفصيل"
+                  : accessTier === "handmade"
+                  ? "باقة المشاريع اليدوية والمتنوعة"
                   : accessTier === "trial"
                   ? "وضع المعاينة المجانية المحدودة · الحاسبات مفتوحة"
-                  : "العضوية الشاملة · جميع الأقسام مفتوحة"}
+                  : "العضوية الشاملة · جميع الأقسام الستة مفتوحة"}
               </span>
             </p>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#4A235A] text-balance">
@@ -597,7 +676,7 @@ export default function App() {
             </div>
           </div>
 
-          <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {STUDIOS.map((studio) => {
               const Icon = studio.icon;
               const unlocked = isStudioUnlocked(studio.id);
@@ -765,12 +844,51 @@ export default function App() {
                 onSavePricing={handleSavePricing}
               />
             )}
+            {activeView === "sweets" && (
+              <SweetsStudio
+                currency={currency}
+                brandName={brandName}
+                brandLogo={brandLogo}
+                isTrial={isTrial}
+                onUpgradeRequest={handleResetActivation}
+                onBrandNameChange={handleBrandNameChange}
+                onNotify={(msg) => setToastMessage(msg)}
+                onActionComplete={incrementActions}
+                onSavePricing={handleSavePricing}
+              />
+            )}
+            {activeView === "tailoring" && (
+              <TailoringStudio
+                currency={currency}
+                brandName={brandName}
+                brandLogo={brandLogo}
+                isTrial={isTrial}
+                onUpgradeRequest={handleResetActivation}
+                onBrandNameChange={handleBrandNameChange}
+                onNotify={(msg) => setToastMessage(msg)}
+                onActionComplete={incrementActions}
+                onSavePricing={handleSavePricing}
+              />
+            )}
+            {activeView === "handmade" && (
+              <HandmadeStudio
+                currency={currency}
+                brandName={brandName}
+                brandLogo={brandLogo}
+                isTrial={isTrial}
+                onUpgradeRequest={handleResetActivation}
+                onBrandNameChange={handleBrandNameChange}
+                onNotify={(msg) => setToastMessage(msg)}
+                onActionComplete={incrementActions}
+                onSavePricing={handleSavePricing}
+              />
+            )}
           </section>
         )}
       </main>
 
       <footer className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-[#7D7086] border-t border-[#4A235A]/8">
-        رِفقة التاجرة · رفيقتك الذكية لإدارة وتسعير مشاريع العبايات، العطور والبخور، والضيافة في العالم العربي
+        رِفقة التاجرة · رفيقتك الذكية لإدارة وتسعير مشاريع العبايات، العطور، الضيافة، الحلويات، التفصيل، والأعمال اليدوية في الوطن العربي
       </footer>
 
       <QuickLaunchWizard

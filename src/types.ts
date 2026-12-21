@@ -15,9 +15,22 @@ export type CurrencyCode =
   | "SYP"
   | "USD";
 
-export type StudioId = "abaya" | "perfume" | "hospitality";
+export type StudioId =
+  | "abaya"
+  | "perfume"
+  | "hospitality"
+  | "sweets"
+  | "tailoring"
+  | "handmade";
 
-export type SubscriptionTierType = "all" | "abaya" | "perfume" | "events";
+export type SubscriptionTierType =
+  | "all"
+  | "abaya"
+  | "perfume"
+  | "events"
+  | "sweets"
+  | "tailoring"
+  | "handmade";
 
 export type AccessTier = "none" | "trial" | SubscriptionTierType;
 
@@ -194,6 +207,27 @@ export interface AiHospitalityResult {
   eventTagline: string;
 }
 
+export interface AiSweetsResult {
+  menuHeadline: string;
+  menuDescription: string;
+  boxWelcomeQuote: string;
+  socialCaption: string;
+}
+
+export interface AiTailoringResult {
+  offerHeadline: string;
+  tailoringOffer: string;
+  stylingTips: string;
+  socialCaption: string;
+}
+
+export interface AiHandmadeResult {
+  headline: string;
+  productPitch: string;
+  giftHighlight: string;
+  socialCaption: string;
+}
+
 export interface VipPersuasionResult {
   diplomaticReply: string;
   shortDmReply: string;
@@ -244,4 +278,7 @@ export const STUDIO_IMAGES: Record<StudioId, string> = {
   abaya: "/src/assets/images/studio_abaya_luxury_1797881209542.jpg",
   perfume: "/src/assets/images/studio_perfume_lab_1797881209963.jpg",
   hospitality: "/src/assets/images/studio_hospitality_gulf_1797881208464.jpg",
+  sweets: "/src/assets/images/studio_sweets_luxury_1797896845524.jpg",
+  tailoring: "/src/assets/images/studio_tailoring_luxury_1797896846272.jpg",
+  handmade: "/src/assets/images/studio_handmade_luxury_1797896845758.jpg",
 };

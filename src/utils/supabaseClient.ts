@@ -88,7 +88,10 @@ export function normalizeTierType(
     cleaned === "all" ||
     cleaned === "abaya" ||
     cleaned === "perfume" ||
-    cleaned === "events"
+    cleaned === "events" ||
+    cleaned === "sweets" ||
+    cleaned === "tailoring" ||
+    cleaned === "handmade"
   ) {
     return cleaned;
   }

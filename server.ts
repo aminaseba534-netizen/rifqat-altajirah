@@ -43,10 +43,48 @@ interface HospitalityPayload {
   dialectRegion: string;
 }
 
+type StudioDomainId =
+  | "abaya"
+  | "perfume"
+  | "hospitality"
+  | "sweets"
+  | "tailoring"
+  | "handmade";
+
+interface SweetsPayload {
+  mode: "sweets";
+  brandName?: string;
+  itemName: string;
+  flavorProfile: string;
+  piecesPerBox: number;
+  boxPrice: string;
+  piecePrice: string;
+}
+
+interface TailoringPayload {
+  mode: "tailoring";
+  brandName?: string;
+  garmentType: string;
+  fabricDetails: string;
+  craftDetails: string;
+  deliveryDays: number;
+  suggestedPrice: string;
+}
+
+interface HandmadePayload {
+  mode: "handmade";
+  brandName?: string;
+  category: string;
+  productName: string;
+  materials: string;
+  usp: string;
+  suggestedPrice: string;
+}
+
 interface VipPersuasionPayload {
   mode: "vip_persuasion";
   brandName?: string;
-  studioType: "abaya" | "perfume" | "hospitality";
+  studioType: StudioDomainId;
   situation: string;
   productName: string;
   qualityDetails: string;
@@ -55,7 +93,7 @@ interface VipPersuasionPayload {
 
 interface VipCardPayload {
   mode: "vip_card";
-  studioType: "abaya" | "perfume" | "hospitality";
+  studioType: StudioDomainId;
   brandName: string;
   productName: string;
   productDetails: string;
@@ -64,19 +102,19 @@ interface VipCardPayload {
 interface GeniusRadarPayload {
   mode: "genius_radar";
   season: string;
-  specialty: "abaya" | "perfume" | "hospitality";
+  specialty: StudioDomainId;
 }
 
 interface GeniusCriticPayload {
   mode: "genius_critic";
-  specialty: "abaya" | "perfume" | "hospitality";
+  specialty: StudioDomainId;
   productIdea: string;
   proposedPrice: string;
 }
 
 interface GeniusBundlePayload {
   mode: "genius_bundle";
-  specialty: "abaya" | "perfume" | "hospitality";
+  specialty: StudioDomainId;
   productName: string;
   productDetails: string;
   currencyCode: string;
@@ -88,6 +126,9 @@ type GeneratePayload =
   | AbayaPayload
   | PerfumePayload
   | HospitalityPayload
+  | SweetsPayload
+  | TailoringPayload
+  | HandmadePayload
   | VipPersuasionPayload
   | VipCardPayload
   | GeniusRadarPayload
@@ -270,6 +311,159 @@ ${brandName ? `- اسم براند الضيافة: ${brandName} (اذكريه ب
         return;
       }
 
+      if (body.mode === "sweets") {
+        const brandName = sanitizeText(body.brandName, "");
+        const itemName = sanitizeText(body.itemName, "تشكيلة حلويات منزلية فاخرة");
+        const flavorProfile = sanitizeText(
+          body.flavorProfile,
+          "كراميل مملح، شوكولاتة بلجيكية، وفستق محمص"
+        );
+        const piecesPerBox =
+          typeof body.piecesPerBox === "number" && body.piecesPerBox > 0
+            ? body.piecesPerBox
+            : 12;
+        const boxPrice = sanitizeText(body.boxPrice, "");
+        const piecePrice = sanitizeText(body.piecePrice, "");
+
+        const result = await runGenerationWithRetry({
+          systemInstruction:
+            "أنتِ خبيرة تسويق لمطابخ الحلويات والمخبوزات المنزلية الفاخرة في العالم العربي. أسلوبكِ شهي، دافئ، راقٍ، يصف المذاق والقوام بعناية تجعل الزبونة تشتهي الطلب فوراً بدون مبالغة مبتذلة.",
+          input: `اكتبي وصفاً شهياً للمنيو وعبارة ترحيبية لعلبة الحلويات التالية:
+${brandName ? `- اسم المطبخ / المتجر: ${brandName} (اذكريه بأناقة داخل المنيو وعبارة العلبة)` : ""}
+- اسم الصنف: ${itemName}
+- النكهات والمكونات المميزة: ${flavorProfile}
+- عدد الحبات في العلبة: ${piecesPerBox} قطعة
+${boxPrice ? `- سعر العلبة: ${boxPrice}` : ""}
+${piecePrice ? `- سعر الحبة: ${piecePrice}` : ""}
+
+أرجعي النتيجة بصيغة JSON تحتوي على:
+- menuHeadline: عنوان شهي وقصير للصنف في المنيو
+- menuDescription: وصف شهي ومتكامل لقائمة الطعام وواتساب الأعمال (3 جمل تبرز الطزاجة والمكونات الفاخرة)
+- boxWelcomeQuote: عبارة ترحيبية دافئة وأنيقة للطباعة على بطاقة علبة الحلويات
+- socialCaption: تعليق جذاب لإنستغرام وسناب شات يشجع على الطلب المسبق.`,
+          schema: {
+            type: "object",
+            properties: {
+              menuHeadline: { type: "string" },
+              menuDescription: { type: "string" },
+              boxWelcomeQuote: { type: "string" },
+              socialCaption: { type: "string" },
+            },
+            required: [
+              "menuHeadline",
+              "menuDescription",
+              "boxWelcomeQuote",
+              "socialCaption",
+            ],
+          },
+        });
+
+        res.json({ mode: "sweets", data: result });
+        return;
+      }
+
+      if (body.mode === "tailoring") {
+        const brandName = sanitizeText(body.brandName, "");
+        const garmentType = sanitizeText(body.garmentType, "فستان سهرة مفصل حسب الطلب");
+        const fabricDetails = sanitizeText(
+          body.fabricDetails,
+          "تفتة حريري ناعم مع بطانة قطنية مريحة"
+        );
+        const craftDetails = sanitizeText(
+          body.craftDetails,
+          "قصّة خصر محددة مع تفاصيل يدوية دقيقة وأزرار مغلفة"
+        );
+        const deliveryDays =
+          typeof body.deliveryDays === "number" && body.deliveryDays > 0
+            ? body.deliveryDays
+            : 7;
+        const suggestedPrice = sanitizeText(body.suggestedPrice, "");
+
+        const result = await runGenerationWithRetry({
+          systemInstruction:
+            "أنتِ مديرة مشغل خياطة نسائية وتفصيل راقٍ في العالم العربي. تصيغين عروض التفصيل حسب الطلب بأسلوب احترافي أنيق يبرز دقة المقاسات، إتقان الصنعة، ووقت التسليم.",
+          input: `صيغي عرض تفصيل جذاب ومقترح تنسيق للموديل التالي:
+${brandName ? `- اسم المشغل / الأتيليه: ${brandName} (اذكريه بأناقة في العرض)` : ""}
+- نوع القطعة / الموديل: ${garmentType}
+- تفاصيل القماش: ${fabricDetails}
+- تفاصيل الخياطة والقصّة: ${craftDetails}
+- مدة التنفيذ التقريبية: ${deliveryDays} أيام
+${suggestedPrice ? `- السعر المعتمد للتفصيل: ${suggestedPrice}` : ""}
+
+أرجعي النتيجة بصيغة JSON:
+- offerHeadline: عنوان راقٍ لعرض التفصيل
+- tailoringOffer: نص عرض تفصيل متكامل لإرساله للزبونة عبر الواتساب يوضح خطوات أخذ المقاس، دقة الخياطة، ومدة التسليم
+- stylingTips: اقتراح أنيق لتنسيق الموديل أو اختيار القماش البديل للمناسبات
+- socialCaption: تعليق جذاب لمنشورات المشغل لاستقبال طلبات التفصيل.`,
+          schema: {
+            type: "object",
+            properties: {
+              offerHeadline: { type: "string" },
+              tailoringOffer: { type: "string" },
+              stylingTips: { type: "string" },
+              socialCaption: { type: "string" },
+            },
+            required: [
+              "offerHeadline",
+              "tailoringOffer",
+              "stylingTips",
+              "socialCaption",
+            ],
+          },
+        });
+
+        res.json({ mode: "tailoring", data: result });
+        return;
+      }
+
+      if (body.mode === "handmade") {
+        const brandName = sanitizeText(body.brandName, "");
+        const category = sanitizeText(body.category, "شموع معطرة وإكسسوارات يدوية");
+        const productName = sanitizeText(body.productName, "شمعة صويا فاخرة");
+        const materials = sanitizeText(
+          body.materials,
+          "شمع صويا طبيعي 100% مع زيوت عطرية فرنسية وفتيل قطني"
+        );
+        const usp = sanitizeText(body.usp, "صناعة يدوية متقنة بكميات محدودة");
+        const suggestedPrice = sanitizeText(body.suggestedPrice, "");
+
+        const result = await runGenerationWithRetry({
+          systemInstruction:
+            "أنتِ مستشارة تسويق متخصصة في المشاريع المنزلية النسائية والمنتجات اليدوية الفاخرة (شموع، إكسسوارات، عناية وتجميل، هدايا). لغتكِ دافئة وعصرية تبرز الحرفية واللمسة الشخصية.",
+          input: `اكتبي محتوى تسويقياً متكاملاً للمنتج اليدوي التالي:
+${brandName ? `- اسم المتجر / البراند: ${brandName} (ادمجي اسم المتجر بأسلوب لطيف في النص)` : ""}
+- تصنيف المشروع: ${category}
+- اسم المنتج: ${productName}
+- الخامات والمكونات: ${materials}
+- نقطة التميز: ${usp}
+${suggestedPrice ? `- السعر المقترح: ${suggestedPrice}` : ""}
+
+أرجعي النتيجة بصيغة JSON:
+- headline: عنوان تسويقي جذاب وقصير
+- productPitch: وصف تسويقي متكامل للمتجر الإلكتروني والواتساب (3 جمل تبرز الحرفية والجودة)
+- giftHighlight: جملة أنيقة تصف ملاءمة المنتج للإهداء والتغليف الفاخر
+- socialCaption: كابشن عصري لإنستغرام وتيك توك يشجع على الشراء.`,
+          schema: {
+            type: "object",
+            properties: {
+              headline: { type: "string" },
+              productPitch: { type: "string" },
+              giftHighlight: { type: "string" },
+              socialCaption: { type: "string" },
+            },
+            required: [
+              "headline",
+              "productPitch",
+              "giftHighlight",
+              "socialCaption",
+            ],
+          },
+        });
+
+        res.json({ mode: "handmade", data: result });
+        return;
+      }
+
       if (body.mode === "vip_persuasion") {
         const brandName = sanitizeText(body.brandName, "");
         const studioType = body.studioType || "abaya";
@@ -278,12 +472,15 @@ ${brandName ? `- اسم براند الضيافة: ${brandName} (اذكريه ب
         const qualityDetails = sanitizeText(body.qualityDetails, "خامات منتقاة بعناية وجودة عالية");
         const suggestedPrice = sanitizeText(body.suggestedPrice, "");
 
-        const domainLabel =
-          studioType === "abaya"
-            ? "الأزياء والعبايات الراقية"
-            : studioType === "perfume"
-            ? "العطور الفاخرة والبخور"
-            : "الضيافة الفاخرة والمناسبات";
+        const domainLabels: Record<StudioDomainId, string> = {
+          abaya: "الأزياء والعبايات الراقية",
+          perfume: "العطور الفاخرة والبخور",
+          hospitality: "الضيافة الفاخرة والمناسبات",
+          sweets: "الحلويات والمخبوزات المنزلية الفاخرة",
+          tailoring: "الخياطة والتفصيل حسب الطلب",
+          handmade: "المشاريع اليدوية والمنتجات النسائية الفاخرة",
+        };
+        const domainLabel = domainLabels[studioType] || domainLabels.abaya;
 
         const result = await runGenerationWithRetry({
           systemInstruction:
@@ -320,12 +517,15 @@ ${suggestedPrice ? `- السعر المعروض: ${suggestedPrice}` : ""}
         const productName = sanitizeText(body.productName, "إصدار خاص");
         const productDetails = sanitizeText(body.productDetails, "جودة عالية وتفاصيل متقنة");
 
-        const focusTopic =
-          studioType === "abaya"
-            ? "نصيحة العناية بالقماش والتطريز"
-            : studioType === "perfume"
-            ? "النوتات العطرية ونصيحة الثبات"
-            : "محتوى الضيافة ونصيحة التقديم";
+        const focusTopics: Record<StudioDomainId, string> = {
+          abaya: "نصيحة العناية بالقماش والتطريز",
+          perfume: "النوتات العطرية ونصيحة الثبات",
+          hospitality: "محتوى الضيافة ونصيحة التقديم",
+          sweets: "مكونات الحلى وطريقة الحفظ والتقديم الطازج",
+          tailoring: "إرشادات العناية بالقطعة المفصلة والكيّ",
+          handmade: "تفاصيل الصنع اليدوي ونصيحة الاستخدام أو الحفظ",
+        };
+        const focusTopic = focusTopics[studioType] || focusTopics.abaya;
 
         const result = await runGenerationWithRetry({
           systemInstruction:
@@ -360,18 +560,24 @@ ${suggestedPrice ? `- السعر المعروض: ${suggestedPrice}` : ""}
       if (body.mode === "genius_radar") {
         const season = sanitizeText(body.season, "رمضان");
         const specialty = body.specialty || "abaya";
-        const specialtyLabel =
-          specialty === "abaya"
-            ? "تصميم وبيع العبايات والأزياء الخليجية"
-            : specialty === "perfume"
-            ? "تركيب وبيع العطور والبخور"
-            : "تنسيق الضيافة والمناسبات";
-        const trendFocus =
-          specialty === "abaya"
-            ? "ألوان الأقمشة الرائجة، القصات المطلوبة، وتفاصيل التطريز"
-            : specialty === "perfume"
-            ? "النوتات العطرية الأكثر طلباً، خلطات البخور، وأنماط الزجاجات"
-            : "ثيمات الضيافة، ألوان التوزيعات، وتوجهات التقديم";
+        const specialtyLabels: Record<StudioDomainId, string> = {
+          abaya: "تصميم وبيع العبايات والأزياء الخليجية",
+          perfume: "تركيب وبيع العطور والبخور",
+          hospitality: "تنسيق الضيافة والمناسبات",
+          sweets: "مطبخ الحلويات والمخبوزات المنزلية الفاخرة",
+          tailoring: "مشغل الخياطة والتفصيل حسب الطلب",
+          handmade: "المشاريع اليدوية المتنوعة (شموع، إكسسوارات، عناية، هدايا)",
+        };
+        const trendFocusMap: Record<StudioDomainId, string> = {
+          abaya: "ألوان الأقمشة الرائجة، القصات المطلوبة، وتفاصيل التطريز",
+          perfume: "النوتات العطرية الأكثر طلباً، خلطات البخور، وأنماط الزجاجات",
+          hospitality: "ثيمات الضيافة، ألوان التوزيعات، وتوجهات التقديم",
+          sweets: "النكهات الرائجة، تنسيقات علب الهدايا، وأنماط الضيافة الحلوة",
+          tailoring: "القصات المطلوبة، الأقمشة الموسمية، وتفاصيل التفصيل الراقية",
+          handmade: "الألوان والروائح الرائجة، صيحات الإكسسوارات والهدايا، وتغليف المشاريع المنزلية",
+        };
+        const specialtyLabel = specialtyLabels[specialty] || specialtyLabels.abaya;
+        const trendFocus = trendFocusMap[specialty] || trendFocusMap.abaya;
 
         const result = await runGenerationWithRetry({
           systemInstruction:
@@ -424,12 +630,15 @@ ${suggestedPrice ? `- السعر المعروض: ${suggestedPrice}` : ""}
         const specialty = body.specialty || "abaya";
         const productIdea = sanitizeText(body.productIdea, "منتج فاخر جديد", 350);
         const proposedPrice = sanitizeText(body.proposedPrice, "غير محدد");
-        const domainName =
-          specialty === "abaya"
-            ? "العبايات والأزياء"
-            : specialty === "perfume"
-            ? "العطور والبخور"
-            : "الضيافة والمناسبات";
+        const criticDomains: Record<StudioDomainId, string> = {
+          abaya: "العبايات والأزياء",
+          perfume: "العطور والبخور",
+          hospitality: "الضيافة والمناسبات",
+          sweets: "الحلويات والمخبوزات المنزلية",
+          tailoring: "الخياطة والتفصيل",
+          handmade: "المشاريع اليدوية والمنتجات النسائية",
+        };
+        const domainName = criticDomains[specialty] || criticDomains.abaya;
 
         const result = await runGenerationWithRetry({
           systemInstruction:
@@ -475,12 +684,15 @@ ${suggestedPrice ? `- السعر المعروض: ${suggestedPrice}` : ""}
         const basePrice =
           typeof body.basePrice === "number" && body.basePrice > 0 ? body.basePrice : 250;
 
-        const domainName =
-          specialty === "abaya"
-            ? "العبايات والأزياء"
-            : specialty === "perfume"
-            ? "العطور والبخور"
-            : "الضيافة والمناسبات";
+        const bundleDomains: Record<StudioDomainId, string> = {
+          abaya: "العبايات والأزياء",
+          perfume: "العطور والبخور",
+          hospitality: "الضيافة والمناسبات",
+          sweets: "الحلويات والمخبوزات المنزلية",
+          tailoring: "الخياطة والتفصيل",
+          handmade: "المشاريع اليدوية والمنتجات النسائية",
+        };
+        const domainName = bundleDomains[specialty] || bundleDomains.abaya;
 
         const result = await runGenerationWithRetry({
           systemInstruction:

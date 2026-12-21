@@ -244,6 +244,33 @@ export function VipToolsSection({
             accent: "#C5A059",
             divider: "rgba(109, 76, 150, 0.22)",
           }
+        : studioId === "sweets"
+        ? {
+            bg: "#FDF2F0",
+            innerBg: "#FFFFFF",
+            title: "#5B2823",
+            sub: "#6B423D",
+            accent: "#D98880",
+            divider: "rgba(217, 136, 128, 0.35)",
+          }
+        : studioId === "tailoring"
+        ? {
+            bg: "#EBF5FB",
+            innerBg: "#FFFFFF",
+            title: "#1B4F72",
+            sub: "#3B5E78",
+            accent: "#2E86C1",
+            divider: "rgba(46, 134, 193, 0.3)",
+          }
+        : studioId === "handmade"
+        ? {
+            bg: "#FEF5E7",
+            innerBg: "#FFFFFF",
+            title: "#5B3A07",
+            sub: "#6B5229",
+            accent: "#B9770E",
+            divider: "rgba(185, 119, 14, 0.32)",
+          }
         : {
             bg: "#F4F7F4",
             innerBg: "#FFFFFF",
@@ -373,6 +400,12 @@ export function VipToolsSection({
       ? "bg-[#141414] text-white border-[#C5A059]/60"
       : studioId === "perfume"
       ? "bg-[#FAF9F6] text-[#4A235A] border-[#C5A059]/60"
+      : studioId === "sweets"
+      ? "bg-[#FDF2F0] text-[#5B2823] border-[#D98880]/70"
+      : studioId === "tailoring"
+      ? "bg-[#EBF5FB] text-[#1B4F72] border-[#2E86C1]/60"
+      : studioId === "handmade"
+      ? "bg-[#FEF5E7] text-[#5B3A07] border-[#B9770E]/60"
       : "bg-[#F4F7F4] text-[#2F4832] border-[#C5A059]/60";
 
   return (

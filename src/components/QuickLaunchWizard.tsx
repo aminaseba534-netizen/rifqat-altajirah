@@ -68,6 +68,27 @@ const SPECIALTY_DEFAULTS: Record<
     cost: 1250,
     margin: 40,
   },
+  sweets: {
+    label: "الحلويات والمخبوزات",
+    product: "بوكس تارت الكراميل والبيكان",
+    details: "زبدة فرنسية طبيعية وكراميل مملح في علبة فاخرة 12 حبة",
+    cost: 70,
+    margin: 55,
+  },
+  tailoring: {
+    label: "الخياطة والتفصيل",
+    product: "فستان مناسبات بقصة خصر محددة",
+    details: "تفتة حريري ناعم مع تشطيب يدوي خفي وأزرار مغلفة",
+    cost: 380,
+    margin: 40,
+  },
+  handmade: {
+    label: "المشاريع اليدوية",
+    product: "شمعة صويا معطرة بعبق اللافندر",
+    details: "شمع صويا نقي بزيوت فرنسية داخل كوب سيراميك يدوي",
+    cost: 55,
+    margin: 60,
+  },
 };
 
 export function QuickLaunchWizard({
@@ -164,6 +185,36 @@ export function QuickLaunchWizard({
               productType: "عطر فاخر",
               vibe: "فخامة خليجية عصرية",
             }
+          : specialty === "sweets"
+          ? {
+              mode: "sweets",
+              brandName: brandName.trim(),
+              itemName: productName,
+              flavorProfile: details,
+              piecesPerBox: 12,
+              boxPrice: formatMoney(suggestedPrice, currency),
+              piecePrice: formatMoney(suggestedPrice / 12, currency),
+            }
+          : specialty === "tailoring"
+          ? {
+              mode: "tailoring",
+              brandName: brandName.trim(),
+              garmentType: productName,
+              fabricDetails: details,
+              craftDetails: details,
+              deliveryDays: 7,
+              suggestedPrice: formatMoney(suggestedPrice, currency),
+            }
+          : specialty === "handmade"
+          ? {
+              mode: "handmade",
+              brandName: brandName.trim(),
+              category: "مشاريع يدوية فاخرة",
+              productName,
+              materials: details,
+              usp: "صناعة يدوية متقنة بكميات محدودة",
+              suggestedPrice: formatMoney(suggestedPrice, currency),
+            }
           : {
               mode: "hospitality",
               brandName: brandName.trim(),
@@ -190,6 +241,18 @@ export function QuickLaunchWizard({
       } else if (specialty === "perfume") {
         setMarketingCopy(
           `الافتتاحية: ${json.data.topNotes}\nالقلب: ${json.data.heartNotes}\nالقاعدة: ${json.data.baseNotes}\n\n${json.data.story}\n\nعبارة الزجاجة: «${json.data.bottleQuote}»`
+        );
+      } else if (specialty === "sweets") {
+        setMarketingCopy(
+          `${json.data.menuHeadline}\n\n${json.data.menuDescription}\n\nعبارة العلبة: «${json.data.boxWelcomeQuote}»\n\n${json.data.socialCaption}`
+        );
+      } else if (specialty === "tailoring") {
+        setMarketingCopy(
+          `${json.data.offerHeadline}\n\n${json.data.tailoringOffer}\n\nاقتراح التنسيق: ${json.data.stylingTips}`
+        );
+      } else if (specialty === "handmade") {
+        setMarketingCopy(
+          `${json.data.headline}\n\n${json.data.productPitch}\n\n${json.data.giftHighlight}\n\n${json.data.socialCaption}`
         );
       } else {
         setMarketingCopy(
