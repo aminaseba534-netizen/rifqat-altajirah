@@ -1,0 +1,6 @@
+{
+  "name": "رِفقة التاجرة",
+  "description": "منصة رِفقة التاجرة الذكية لرائدات الأعمال في الخليج: حاسبات تسعير ومقادير لمشاريع العبايات، العطور والبخور، والضيافة مع صياغة تسويقية بالذكاء الاصطناعي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
