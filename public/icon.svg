@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="plumBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#582B6B" />
+      <stop offset="100%" stop-color="#3E1B4D" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C784" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#A8823B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Plum Luxury Background -->
+  <rect width="512" height="512" fill="url(#plumBg)" />
+
+  <!-- Subtle Outer Ornamental Frame -->
+  <rect
+    x="36"
+    y="36"
+    width="440"
+    height="440"
+    rx="88"
+    fill="none"
+    stroke="url(#goldGrad)"
+    stroke-opacity="0.35"
+    stroke-width="4"
+  />
+  <circle
+    cx="256"
+    cy="256"
+    r="168"
+    fill="none"
+    stroke="url(#goldGrad)"
+    stroke-opacity="0.45"
+    stroke-width="3"
+  />
+
+  <!-- Top Sparkle Diamond Accent -->
+  <path
+    d="M256 64 L264 82 L282 90 L264 98 L256 116 L248 98 L230 90 L248 82 Z"
+    fill="url(#goldGrad)"
+    opacity="0.92"
+  />
+
+  <!-- Calligraphic Arabic Letter "ر" in Champagne Gold (no dot, tapered crescent) -->
+  <path
+    d="M286 154
+       L318 172
+       C322 222, 314 268, 286 306
+       C258 342, 212 362, 152 356
+       C186 340, 224 316, 250 282
+       C274 248, 282 204, 286 154 Z"
+    fill="url(#goldGrad)"
+  />
+</svg>

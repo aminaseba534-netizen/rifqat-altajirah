@@ -18,7 +18,9 @@ import { BrandIdentityModal } from "./components/BrandIdentityModal";
 import { GeniusLabSection } from "./components/GeniusLabSection";
 import { HospitalityStudio } from "./components/HospitalityStudio";
 import { LevelProgressBar } from "./components/LevelProgressBar";
+import { OfflineIndicator } from "./components/OfflineIndicator";
 import { PerfumeStudio } from "./components/PerfumeStudio";
+import { PWAInstallButton } from "./components/PWAInstallButton";
 import { QuickLaunchWizard } from "./components/QuickLaunchWizard";
 import { StoryShareModal } from "./components/StoryShareModal";
 import { TrialLockBanner } from "./components/TrialLockBanner";
@@ -349,7 +351,7 @@ export default function App() {
             </button>
 
             {(brandConfigured || brandLogo) && (
-              <>
+              <div className="hidden sm:flex items-center gap-2 sm:gap-3 min-w-0">
                 <span
                   aria-hidden="true"
                   className="w-px h-5 bg-[#C5A059]/45 shrink-0"
@@ -371,11 +373,11 @@ export default function App() {
                       <Store className="w-3.5 h-3.5" />
                     </span>
                   )}
-                  <span className="text-xs sm:text-sm font-bold text-[#4A235A] group-hover:text-[#6D4C96] truncate max-w-[74px] sm:max-w-[150px]">
+                  <span className="text-xs sm:text-sm font-bold text-[#4A235A] group-hover:text-[#6D4C96] truncate max-w-[150px]">
                     {brandName}
                   </span>
                 </button>
-              </>
+              </div>
             )}
           </div>
 
@@ -414,8 +416,13 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Brand Identity Button & Activation Action */}
+          {/* Zone 3: PWA Install, Brand Identity & Activation Action */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <PWAInstallButton
+              compact
+              onInstalledToast={(msg) => setToastMessage(msg)}
+            />
+
             <button
               type="button"
               onClick={() => setBrandModalOpen(true)}
@@ -804,6 +811,8 @@ export default function App() {
           onSaveIdentity={handleSaveBrandIdentity}
         />
       )}
+
+      <OfflineIndicator />
 
       {/* Copy & Notification Toast */}
       {toastMessage && (

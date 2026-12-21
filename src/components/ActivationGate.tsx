@@ -12,6 +12,8 @@ import {
   getOrCreateDeviceId,
   verifyAndActivateCode,
 } from "../utils/supabaseClient";
+import { OfflineIndicator } from "./OfflineIndicator";
+import { PWAInstallButton } from "./PWAInstallButton";
 
 interface ActivationGateProps {
   onActivate: (tier: AccessTier) => void;
@@ -72,7 +74,7 @@ export function ActivationGate({ onActivate }: ActivationGateProps) {
             </div>
 
             <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-[0_8px_36px_rgba(74,35,90,0.06)] border border-[#4A235A]/8 space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 rounded-2xl bg-[#4A235A]/8 flex items-center justify-center text-[#4A235A] shrink-0">
                     <KeyRound className="w-5 h-5" />
@@ -86,6 +88,7 @@ export function ActivationGate({ onActivate }: ActivationGateProps) {
                     </p>
                   </div>
                 </div>
+                <PWAInstallButton compact={false} />
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -242,6 +245,7 @@ export function ActivationGate({ onActivate }: ActivationGateProps) {
       <footer className="max-w-6xl w-full mx-auto pt-8 text-center text-xs text-[#7D7086]">
         رِفقة التاجرة · صُممت لتمكين مشاريع الرائدات في المملكة والإمارات والكويت والخليج العربي
       </footer>
+      <OfflineIndicator />
     </div>
   );
 }
